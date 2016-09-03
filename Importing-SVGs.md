@@ -1,5 +1,3 @@
-# Importing SVGs
-
 > https://github.com/peter-mouland/react-lego/compare/svg
 
 Being able to use SVG's inline within the HTML bring many advantages. Plus, allowing React to do this for me makes this even more desirable because we will be able to : 
