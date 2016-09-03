@@ -129,3 +129,6 @@ export default ({ ...props }) => (
 );
 
 ```
+
+To few all the changes I made, which include tests, styling and organising the following, take a look here:
+https://github.com/peter-mouland/react-lego/compare/svg
