@@ -7,7 +7,7 @@ Being able to use SVG's inline within the HTML bring many advantages. Plus, allo
  
 ## How is it done?
 
-To put it simply, with [webpack-isomorphic-tools](https://github.com/halt-hammerzeit/webpack-isomorphic-tools) and [svg-inline-loader](https://github.com/sairion/svg-inline-loader).  This allows NodeJS to 'understand' what to do when it sees the following code within your components : 
+Using [webpack-isomorphic-tools](https://github.com/halt-hammerzeit/webpack-isomorphic-tools) and [svg-inline-loader](https://github.com/sairion/svg-inline-loader) allows NodeJS to 'understand' what to do when it sees the following code within your components : 
 
  ```js
 import chevron from './chrevron.svg'
