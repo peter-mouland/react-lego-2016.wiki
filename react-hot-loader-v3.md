@@ -4,7 +4,7 @@ Restarting your app, including re-running the build process can really slow down
 
 ## What's involved?
 
-As you can see from the above link, the code additions are very little.  The steps involved are : 
+As you can see from the above link, the code additions are very little.  
 
  * Update the client-side rendering script
  * Update build config (webpack/babel)
@@ -61,3 +61,22 @@ export default {
   ...
 }
 ```
+
+### Create router middleware
+
+The purpose of the middleware is to serve the new assets once the compiled section of files have been rebuilt. This middleware then needs to be served instead of your usual static assets.
+
+[hot-reload.js](https://github.com/peter-mouland/react-lego/blob/9e2dfa2d00a1f976001c19776d23ea390d3c6449/src/server/middleware/hot-reload.js)
+
+```js
+// router.js
+
+function getStaticAssets() {
+  return (process.env.NODE_ENV === 'development')
+    ? require('./middleware/hot-reload')
+    : express.static(DIST, { maxAge: oneDay });
+}
+const routingApp = express();
+routingApp.use(getStaticAssets())
+```
+
