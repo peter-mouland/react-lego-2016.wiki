@@ -16,9 +16,9 @@ import chevron from './chrevron.svg'
 ```
 
 
-### Why use webpack-isomorphic-tools?
+### webpack-isomorphic-tools?
 
-I've chosen this package as it will find all the assets my app will require and prevent the ones that NodeJS would not normally understand from crashing the app.  i.e. without this package importing .svg would be a no-no as NodeJS only understands javascript.
+This package prevents files that NodeJS does not normally understand from crashing the app.  This means that once setup we can require/import .svg files (or any image) within our javascript.
 
 It does this by working with webpack to save references to the assets (into a webpack-assets.json file) and then use this file within its own server to intercept our own apps server calls. Clever stuff.
 
