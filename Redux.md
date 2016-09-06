@@ -27,6 +27,7 @@ fetchCards() {
     });		
   });
 }
+```
 
 Our server will need another entry point for the API, `routingApp.use('/api', apiRouter)`, and our apiRouter will handle all the logic which end-points will be available.
 
