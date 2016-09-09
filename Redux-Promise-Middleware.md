@@ -138,3 +138,5 @@ const setContext = () => {
 fetchComponentData(store.dispatch, renderProps.components, renderProps.params)
    .then(setContext)
 ```
+
+To see how to bring this altogether for an app see the comparison branch : https://github.com/peter-mouland/react-lego/compare/redux...redux-promised
