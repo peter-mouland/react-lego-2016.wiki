@@ -56,8 +56,7 @@ Once a timeout happens, the server will respond without the data.  This means th
 
 ```js
 //example-data-driven-component
-
-import { fetchStatsSnapshots, saveWeekEndTag } from '../../actions';
+import { fetchStatsSnapshots } from '../../actions';
 
 class StatsSnapshots extends React.Component {
   static needs = [fetchStatsSnapshots];
@@ -65,13 +64,9 @@ class StatsSnapshots extends React.Component {
   componentDidMount() {
     if (this.props.statsSnapshots.data) return;
     this.props.fetchStatsSnapshots().then(() => {
-      this.setState({
-        error: false,
-        dealing: false
-      });
+      this.setState({ error: false });
     });
   }
-}
 
   render() {
     const { data, status, error } = this.props.statsSnapshots;
@@ -79,22 +74,19 @@ class StatsSnapshots extends React.Component {
     if (!data || status.isLoading) {
       return <h3>Loading Stats-Snapshots...</h3>;
     } else if (status.isError) {
-      return <div>
-        <h3>ERROR Loading Stats-Snapshots...</h3>
-        <p>{error.message}</p>
-      </div>;
+      return <h3>ERROR Loading Stats-Snapshots...</h3>;
     } 
-    return (
-      <div>
-        <h2>Stats-Snapshot</h2>
-          {
+    return (<div> {
             data.map(snapshot => <div key={snapshot.id}>{snapshot.title}</div>)
-          }
-      </div>
-    );
+    } </div>);
 }
-```
 
+function mapStateToProps(state) {
+  return { statsSnapshots: state.statsSnapshots };
+}
+
+export default connect(mapStateToProps, { fetchStatsSnapshots })(StatsSnapshots);
+```
 
 ### Check if the component required needs data
 
