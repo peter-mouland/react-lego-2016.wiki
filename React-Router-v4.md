@@ -4,7 +4,7 @@
 
 This essentially means, where previously you might have tested the router using : 
 
-```
+```js
 import { createMemoryHistory } from 'react-router';
 const history = createMemoryHistory();
 history.push('/')
@@ -12,7 +12,7 @@ history.push('/')
 
 you must now do something that is more inline with the JSX world that you will be using it in : 
 
-```
+```jsx
 import { MemoryRouter } from 'react-router';
 mount(<MemoryRouter location="/"/>)
 ```
